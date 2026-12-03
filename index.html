@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحاضرة الفقهية والمحاكاة الذكية | البيع بالتقسيط</title>
+<style>
+:root{--blue:#123d73;--blue2:#2f6fae;--ink:#142033;--muted:#607086;--line:#d7e3ef;--soft:#f2f7fb;--green:#17715b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7fbff,#edf5fb);color:var(--ink);font-family:"Noto Naskh Arabic","Tahoma","Arial",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:24px clamp(20px,5vw,80px);position:sticky;top:0;z-index:5}.brand{max-width:1240px;margin:auto}.eyebrow{color:var(--blue2);font-weight:700;font-size:15px}.brand h1{margin:6px 0;color:var(--blue);font-size:clamp(24px,3vw,42px)}.brand p{margin:0;color:var(--muted);font-size:17px}main{max-width:1240px;margin:28px auto;padding:0 20px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:22px}.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #28557d12}.video-wrap{background:#09192d;border-radius:14px;overflow:hidden}.video-wrap video{display:block;width:100%;aspect-ratio:16/9;background:#09192d}.video-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px}.video-caption strong{font-size:20px;color:var(--blue)}.time{color:var(--muted);font-variant-numeric:tabular-nums}.steps{display:grid;gap:9px;margin-top:16px}.step{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;text-align:right;border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 12px;cursor:pointer;transition:.2s}.step:hover{border-color:var(--blue2);transform:translateY(-1px)}.step.active{border-color:var(--blue2);background:#edf6ff;box-shadow:inset -4px 0 var(--blue2)}.num{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dbeaf7;color:var(--blue);font-weight:800}.step.active .num{background:var(--blue2);color:#fff}.step b{display:block;font-size:16px}.step small{color:var(--muted);display:block;margin-top:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid var(--line);background:#fff;color:var(--blue);font:inherit;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:700}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn:disabled{opacity:.45;cursor:not-allowed}.lesson{margin-top:22px}.lesson h2,.panel h2{color:var(--blue);font-size:25px;margin:0 0 10px}.lesson p{font-size:18px;line-height:1.9;margin:7px 0}.note{border-right:5px solid var(--green);background:#f0faf6;border-radius:10px;padding:13px 16px;margin-top:15px;font-size:17px;line-height:1.8}.sim{margin-top:22px}.sim iframe{width:100%;height:650px;border:1px solid var(--line);border-radius:14px;background:#faf6f1}.sim-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.badge{color:var(--green);font-weight:800}.outline{position:sticky;top:110px;height:max-content}.outline ul{padding:0;margin:0;list-style:none}.outline li{border-bottom:1px solid var(--line);padding:12px 0;line-height:1.6}.outline li:last-child{border:0}.outline b{color:var(--blue)}footer{max-width:1240px;margin:30px auto;padding:18px 20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}@media(max-width:900px){.layout{grid-template-columns:1fr}.outline{position:static}.sim iframe{height:560px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="eyebrow">جامعة الزاوية · المؤتمر العلمي الدولي الثالث لكليات التربية</div><h1>من المحاضرة الفقهية إلى المحاكاة الذكية</h1><p>توظيف الذكاء الاصطناعي التوليدي في فقه العبادات والمعاملات · مثال تطبيقي: البيع بالتقسيط</p></div></header>
+<main>
+<div class="layout">
+<section>
+<div class="panel"><div class="video-wrap"><video id="video" controls preload="metadata" playsinline><source src="integrated_video.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></div><div class="video-caption"><strong id="currentTitle">التمهيد: هدف المحاضرة</strong><span class="time" id="time">00:00 / 00:00</span></div><div class="actions"><button class="btn primary" id="prev">السابق</button><button class="btn primary" id="next">التالي</button><button class="btn" id="play">تشغيل / إيقاف</button><button class="btn" id="simBtn">فتح المحاكاة الحية</button></div><div class="steps" id="steps"></div></div>
+<div class="panel lesson"><h2>كيف يتابع الطالب الدرس؟</h2><p id="lessonText">ابدأ بالتمهيد، ثم انتقل إلى كل مرحلة بالزر «التالي». يمكن النقر على أي مرحلة للانتقال مباشرة إلى موضعها في الفيديو.</p><div class="note"><b>قاعدة العمل:</b> لا يبدأ الدرس بالأداة؛ بل يبدأ بالهدف التعليمي والمسألة الفقهية والمصدر الموثق، ثم يأتي التوليد تحت مراجعة الأستاذ.</div></div>
+<div class="panel sim" id="simPanel"><div class="sim-tools"><h2>المحاكاة الحية داخل المتصفح</h2><span class="badge">تفاعلية</span></div><p>يمكن للطالب تجربة الانتقال بين مراحل المحاكاة، ثم العودة إلى الفيديو لمتابعة الشرح.</p><iframe id="simFrame" src="simulation.html" title="المحاكاة الحية للبيع بالتقسيط"></iframe></div>
+</section>
+<aside class="panel outline"><h2>خريطة المحاضرة</h2><ul><li><b>1. التمهيد</b><br>الهدف والمسألة والمصدر</li><li><b>2. المحاكاة الحية</b><br>خطوات الأستاذ أمام الطلاب</li><li><b>3. الربط المنهجي</b><br>المصدر ← التوليد ← المراجعة ← التقويم</li><li><b>4. الفيديو التوضيحي</b><br>مثال البيع بالتقسيط</li><li><b>5. الخلاصة</b><br>التقنية تنتج، والأستاذ يتحقق</li></ul></aside>
+</div></main>
+<footer>إعداد: د. حسن الشيباني · المشروع مخصص للتعليم الجامعي، ويظل اعتماد المخرج النهائي ومراجعته مسؤولية الأستاذ المختص.</footer>
+<script>
+const stages=[
+ {title:'التمهيد: هدف المحاضرة',short:'لماذا نستخدم الذكاء الاصطناعي؟',start:0},
+ {title:'المحاكاة: الانتقال من المصدر إلى المخرج',short:'خطوات الأستاذ أمام الطلاب',start:6},
+ {title:'المحاكاة: الحالة الفقهية',short:'خمسة آلاف نقدًا وخمسة آلاف وثمانمائة مؤجلًا',start:20},
+ {title:'المصدر والمراجعة',short:'لا نترك الحكم للتوليد',start:42},
+ {title:'المخطط البصري',short:'من سعرين إلى عقد منضبط',start:75},
+ {title:'التقويم',short:'الزيادة بسبب التأخر',start:105},
+ {title:'بوابة المراجعة والخاتمة',short:'التقنية تنتج، والأستاذ يتحقق',start:130},
+ {title:'الفيديو التوضيحي الكامل',short:'شرح متزامن للمثال التطبيقي',start:157}
+];
+const video=document.getElementById('video'), steps=document.getElementById('steps'), title=document.getElementById('currentTitle'), text=document.getElementById('lessonText'), time=document.getElementById('time');
+stages.forEach((s,i)=>{const el=document.createElement('button');el.className='step';el.innerHTML=`<span class="num">${i+1}</span><span><b>${s.title}</b><small>${s.short}</small></span>`;el.onclick=()=>{video.currentTime=s.start;video.play();setActive(i)};steps.appendChild(el)});
+function fmt(x){if(!Number.isFinite(x))return'00:00';let m=Math.floor(x/60),s=Math.floor(x%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function activeIndex(){let i=0;stages.forEach((s,k)=>{if(video.currentTime>=s.start)i=k});return i}
+function setActive(i){document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('active',k===i));title.textContent=stages[i].title;text.textContent=`أنت الآن في مرحلة: ${stages[i].title}. ${stages[i].short}. استخدم «التالي» للاستمرار في التسلسل المنطقي للمحاضرة.`}
+video.addEventListener('timeupdate',()=>{const i=activeIndex();setActive(i);time.textContent=`${fmt(video.currentTime)} / ${fmt(video.duration)}`});
+document.getElementById('play').onclick=()=>video.paused?video.play():video.pause();
+document.getElementById('next').onclick=()=>{let i=Math.min(stages.length-1,activeIndex()+1);video.currentTime=stages[i].start;video.play();setActive(i)};
+document.getElementById('prev').onclick=()=>{let i=Math.max(0,activeIndex()-1);video.currentTime=stages[i].start;video.play();setActive(i)};
+document.getElementById('simBtn').onclick=()=>document.getElementById('simPanel').scrollIntoView({behavior:'smooth'});
+setActive(0);
+</script>
+</body></html>

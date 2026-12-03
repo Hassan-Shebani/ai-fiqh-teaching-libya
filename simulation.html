@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاكاة حيّة: البيع بالتقسيط والبيع الحاضر</title>
+<style>
+:root{--bg:#faf6f1;--ink:#1f2328;--mut:#6b625a;--card:#fff;--line:#e6dccf;--red:#a8402a;--green:#2e7d5b;--gold:#b97f12;--soft:#f4ebe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120f;--ink:#f1e9e1;--mut:#b3a79b;--card:#231c18;--line:#3a2f28;--red:#e8876b;--green:#5fbf92;--gold:#e0b04a;--soft:#2c231d}}
+:root[data-theme="dark"]{--bg:#17120f;--ink:#f1e9e1;--mut:#b3a79b;--card:#231c18;--line:#3a2f28;--red:#e8876b;--green:#5fbf92;--gold:#e0b04a;--soft:#2c231d}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 22px;border-bottom:2px solid var(--red);flex-wrap:wrap}
+header h1{font-size:clamp(15px,1.7vw,22px);margin:0;color:var(--red);flex:1;min-width:220px}
+.dots{display:flex;gap:6px}.dots i{width:30px;height:7px;border-radius:4px;background:var(--line);transition:.3s}.dots i.on{background:var(--red)}.dots i.done{background:var(--green)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;padding:5px 12px;border-radius:20px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.timer.warn{color:var(--gold)}.timer.over{color:#fff;background:var(--red)}
+main{flex:1;overflow:auto;padding:20px clamp(16px,4vw,56px)}
+.step{display:none;max-width:1100px;margin:auto;animation:in .45s}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:13px;padding:3px 12px;border-radius:14px;background:var(--red);color:#fff;margin-bottom:8px}
+h2{font-size:clamp(24px,3.4vw,42px);margin:0 0 14px;color:var(--red)}
+p,li{font-size:clamp(16px,1.9vw,24px);line-height:1.9;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.rv{opacity:0;transform:translateY(10px);transition:.5s;pointer-events:none;max-height:0;overflow:hidden;margin:0;padding-top:0;padding-bottom:0;border-width:0}
+.rv.on{opacity:1;transform:none;max-height:900px;margin:12px 0;padding:16px 20px;border-width:1px}
+.rv.fl.on{padding:0;margin:0;border-width:0}
+.term{background:#14110f;color:#e8e1d8;border-radius:12px;padding:14px 18px;font-size:clamp(14px,1.6vw,20px);line-height:1.9;border:1px solid #3a2f28}
+.term b{color:#7fd6ad}.caret::after{content:"▍";animation:bl 1s infinite;color:#7fd6ad}@keyframes bl{50%{opacity:0}}
+.badge{font-size:12px;padding:2px 9px;border-radius:10px;margin-inline-start:8px;font-weight:700;vertical-align:middle}
+.q{border-inline-start:5px solid var(--green)}.q .badge{background:var(--green);color:#fff}
+.e{border-inline-start:5px solid var(--gold)}.e .badge{background:var(--gold);color:#fff}
+.cite{color:var(--green);font-weight:700;font-size:.85em}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.node{flex:1;min-width:140px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px;font-size:clamp(15px,1.8vw,22px);font-weight:700}
+.node small{display:block;font-weight:400;color:var(--mut);font-size:.7em;margin-top:4px}
+.arr{align-self:center;color:var(--gold);font-size:28px}
+.rule{background:var(--soft);border:1px dashed var(--red);border-radius:12px;padding:10px 16px;color:var(--red);font-weight:700;font-size:clamp(14px,1.6vw,20px)}
+.price{display:flex;gap:16px;flex-wrap:wrap}.price div{flex:1;min-width:200px;text-align:center;border-radius:14px;padding:18px;background:var(--card);border:2px solid var(--line)}
+.price strong{display:block;font-size:clamp(30px,4.4vw,56px);color:var(--red)}.price span{color:var(--mut)}
+.tblw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.7vw,21px)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start}th{background:var(--soft);color:var(--red)}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.three{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.ph{flex:1;min-width:200px;border-radius:16px;padding:20px;background:var(--card);border:2px solid var(--line);text-align:center}
+.ph h3{margin:0 0 8px;font-size:clamp(18px,2.2vw,28px)}.ph p{margin:4px 0}
+.ph.a h3{color:var(--red)}.ph.b h3{color:var(--green)}.ph.c h3{color:var(--gold)}
+.opt{padding:10px 16px;border:2px solid var(--line);border-radius:12px;margin:8px 0;font-size:clamp(16px,1.9vw,24px);background:var(--card);transition:.4s}
+.opt.hit{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--card))}
+.opt.miss{opacity:.45;text-decoration:line-through}
+.chk{display:flex;gap:12px;align-items:center}.chk::before{content:"□";font-size:1.5em;color:var(--mut)}.chk.on::before{content:"☑";color:var(--green)}
+.stamp{text-align:center;font-weight:800;color:var(--green);border:3px solid var(--green);border-radius:14px;padding:14px;font-size:clamp(18px,2.4vw,30px)}
+footer{display:flex;gap:8px;align-items:center;padding:8px 18px;border-top:1px solid var(--line);flex-wrap:wrap;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;font-size:14px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);color:#fff;border-color:var(--red)}button.on{background:var(--gold);color:#fff}
+.sp{flex:1}.hint{color:var(--mut);font-size:12px}
+#notes{display:none;background:var(--soft);border-top:2px solid var(--gold);padding:10px 22px;font-size:15px;line-height:1.8}#notes.on{display:block}
+.bud{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>محاكاة حيّة: من المصدر الفقهي إلى المحاضرة الذكية — البيع بالتقسيط</h1>
+<div class="dots" id="dots"></div>
+<div class="timer" id="tm">00:00 / 05:00</div>
+</header>
+<main>
+
+<section class="step" data-b="20" data-n="الشريحة 9 — أعلن الانتقال: «سأقود التجربة بنفسي ولا أطلب مشاركة منكم». اذكر المسار الخماسي في جملة واحدة.">
+<span class="tag">الشريحة 9 · الانتقال إلى المحاكاة</span>
+<h2>يقودها الأستاذ: مصدر موثق ← مخرج توليدي ← مراجعة ← تقويم</h2>
+<div class="flow">
+<div class="node rv fl">مصدر موثق<small>NotebookLM</small></div><div class="arr rv fl">◀</div>
+<div class="node rv fl">تحليل بالذكاء الاصطناعي<small>ChatGPT</small></div><div class="arr rv fl">◀</div>
+<div class="node rv fl">شرح بصري<small>PowerPoint</small></div><div class="arr rv fl">◀</div>
+<div class="node rv fl">مراجعة الأستاذ<small>بوابة التحقق</small></div><div class="arr rv fl">◀</div>
+<div class="node rv fl">تقويم تعليمي<small>حالة + إجابة مرجعية</small></div>
+</div>
+<div class="rule rv" style="margin-top:22px">لا تصويت ولا رفع أيدٍ ولا طلب إجابة من الحضور خلال العرض — الأسئلة بعد الشريحة الختامية.</div>
+</section>
+
+<section class="step" data-b="30" data-n="الشريحة 10 — اعرض الحالة دون سؤال الحضور، وبيّن أن محور التحليل هو: ما الثمن الذي اتفق عليه الطرفان عند العقد؟">
+<span class="tag">الشريحة 10 · الحالة</span>
+<h2>سلعة بسعرين</h2>
+<div class="price">
+<div class="rv fl"><span>الثمن الحاضر (نقدًا)</span><strong>5,000</strong><span>دينار</span></div>
+<div class="rv fl"><span>الثمن المؤجل (12 شهرًا)</span><strong>5,800</strong><span>دينار</span></div>
+</div>
+<div class="card rv"><b>محور التحليل:</b> تحديد الثمن الذي اتفق عليه الطرفان عند إبرام العقد.</div>
+<div class="card rv"><b>المعالجة التعليمية:</b> يوضح الأستاذ الفرق بين اختيار الثمن المؤجل وبين بقاء العقد مترددًا بين السعرين.</div>
+</section>
+
+<section class="step" data-b="45" data-n="الشريحة 11 — افتح القرار وأبرز موضع الاستشهاد في المصدر نفسه، ولا تكتفِ بإجابة الأداة. تأكد من مطابقة رقم البند للنسخة المفتوحة قبل العرض.">
+<span class="tag">الشريحة 11 · الرجوع إلى المصدر (NotebookLM)</span>
+<h2>لا نترك الحكم للتوليد</h2>
+<div class="term" id="p1" data-type="اعتمد حصرًا على النص الرسمي لقرار مجمع الفقه الإسلامي الدولي رقم (51) (6/2) المرفق. استخرج الحكم المتعلق بتحديد الثمن والحكم المتعلق بالتأخر في السداد، واربط كل نتيجة بموضعها من المصدر. ميّز بين زيادة الثمن المؤجل وزيادة الدين بعد استقراره. لا تضف حكمًا غير وارد في القرار، وإذا لم يتناول النص مسألة فقل: لا يتناولها القرار."></div>
+<div class="card q rv"><b>تحديد الثمن:</b> «تجوز الزيادة في الثمن المؤجل عن الثمن الحال … ولا يصح البيع إلا إذا جزم العاقدان بالنقد أو التأجيل.» <span class="cite">[المصدر: البند أولًا]</span><span class="badge">نص منقول</span></div>
+<div class="card q rv"><b>التأخر في السداد:</b> «فلا يجوز إلزامه أي زيادة على الدين … لأن ذلك ربا محرم.» <span class="cite">[المصدر: البند ثانيًا]</span><span class="badge">نص منقول</span></div>
+<div class="card rv"><b>أي مسألة أخرى:</b> «لا يتناولها القرار.» — الأداة مقيّدة بالمصدر ولا تضيف حكمًا من عندها.</div>
+<p class="hint">رابط المصدر الرسمي: iifa-aifi.org/ar/1785.html</p>
+</section>
+
+<section class="step" data-b="70" data-n="الشريحة 12 — شغّل البرومبت القصير. المخرج ثلاثة أجزاء: شرح شفهي، جدول، حالة تقويمية. ميّز دائمًا بين النص المنقول والشرح التعليمي.">
+<span class="tag">الشريحة 12 · من النص الموثق إلى مخرج تعليمي (ChatGPT)</span>
+<h2>البرومبت الحي</h2>
+<div class="term" id="p2" data-type="أنت مساعد في التصميم التعليمي الجامعي. استنادًا إلى النص الموثق أدناه فقط، صغ شرحًا شفهيًا مدته 60–90 ثانية، ثم أنشئ جدول مقارنة موجزًا بين الصور، وحالة تقويمية مع الإجابة المرجعية وتعليلها. لا تصدر فتوى في واقعة غير مكتملة، ولا تضف حكمًا أو مرجعًا من خارج المادة المقدمة. ميّز بين النص المنقول والشرح التعليمي، وأشر إلى أن اعتماد المخرج النهائي مسؤولية الأستاذ المختص."></div>
+<div class="card e rv"><b>① شرح شفهي (مسودة):</b> عندما يعرض البائع سلعة بسعرين، فالصورة الجائزة أن يختار العاقدان أحدهما ويجزما به عند العقد. فإذا استقر الدين بعد ذلك فلا تُضاف عليه زيادة بسبب التأخر في السداد. فالزيادة في الأجل تُحسم عند التعاقد، لا بعده.<span class="badge">شرح تعليمي</span></div>
+<div class="card rv"><b>② جدول المقارنة</b>
+<div class="tblw"><table><tr><th>الصورة</th><th>الحكم وفق القرار</th></tr>
+<tr><td>جزم العاقدين بثمن واحد (نقدًا أو مؤجلًا) عند العقد</td><td class="ok">جائز</td></tr>
+<tr><td>بقاء العقد مترددًا بين السعرين</td><td class="no">لا يصح</td></tr>
+<tr><td>زيادة على الدين المستقر بسبب التأخر</td><td class="no">لا تجوز (ربا محرم)</td></tr></table></div></div>
+<div class="card rv"><b>③ حالة تقويمية + إجابة مرجعية</b> — تُعرض في الشريحة 14. <span class="bud">⚠ المخرج مسودة، ولا يُعتمد قبل بوابة الأستاذ.</span></div>
+</section>
+
+<section class="step" data-b="45" data-n="الشريحة 13 — اعرض المخطط من اليمين إلى اليسار: قبل التعاقد، عند التعاقد، بعد العقد، ثم التنبيه.">
+<span class="tag">الشريحة 13 · المخطط البصري</span>
+<h2>من سعرين إلى عقد منضبط</h2>
+<div class="three">
+<div class="ph a rv fl"><h3>قبل التعاقد</h3><p>5,000 دينار نقدًا</p><p>5,800 دينار مؤجلًا</p></div>
+<div class="ph b rv fl"><h3>عند التعاقد</h3><p>اختيار ثمن واحد محدد</p><p>والجزم به في العقد</p></div>
+<div class="ph c rv fl"><h3>بعد العقد</h3><p>لا تُزاد المديونية</p><p>بسبب التأخر في السداد</p></div>
+</div>
+<div class="rule rv" style="margin-top:20px">تنبيه: لا تُفصل فوائد التقسيط عن الثمن وتُربط بالأجل، ولا تُفرض زيادة على الدين بسبب التأخر.</div>
+</section>
+
+<section class="step" data-b="45" data-n="الشريحة 14 — اقرأ الحالة بنفسك ثم اكشف الإجابة وعلّلها مباشرة. لا تسأل الحضور ولا تنتظر تفاعلًا.">
+<span class="tag">الشريحة 14 · تقويم نموذجي</span>
+<h2>الزيادة بسبب التأخر</h2>
+<div class="card"><b>الحالة:</b> تأخر مشترٍ في سداد قسط مستحق، فاشترط البائع 50 دينارًا عن كل شهر تأخير. ما حكم هذه الزيادة؟</div>
+<div class="opt" id="oa">أ) تجوز إذا اشترطها البائع في العقد</div>
+<div class="opt" id="ob">ب) لا يجوز إلزام المدين بزيادة على الدين بسبب التأخر</div>
+<div class="opt" id="oc">ج) تجوز إذا سُمّيت «غرامة تأخير»</div>
+<div class="card rv" data-hit="1"><b>الإجابة: (ب).</b> <br><b>التعليل:</b> عدّ القرار إلزام المدين بزيادة على الدين بسبب التأخر ربًا محرمًا؛ فالزيادة الجائزة هي التي تدخل في الثمن المتفق عليه عند العقد، لا الطارئة على دين مستقر. <span class="badge" style="background:var(--green);color:#fff">يعرضها المحاضر</span></div>
+</section>
+
+<section class="step" data-b="45" data-n="الشريحة 15 — اضغط لتأشير كل بند بالترتيب وعلّق بجملة. اختم: «التقنية تنتج، والأستاذ يتحقق». ثم انتقل إلى الشريحة 16 في PowerPoint.">
+<span class="tag">الشريحة 15 · بوابة المراجعة البشرية</span>
+<h2>قبل عرض أي مخرج توليدي على الطلاب</h2>
+<div class="card chk rv fl">صحة المصدر والنص المنقول، ومطابقة الإحالة للأصل.</div>
+<div class="card chk rv fl">سلامة التصوير الفقهي، ومراعاة المذهب والخلاف عند الحاجة.</div>
+<div class="card chk rv fl">دقة المخطط أو الصورة أو الوسيط التعليمي وعدم تضليله.</div>
+<div class="card chk rv fl">ارتباط المحتوى بهدف تعليمي واضح وصحة الإجابة والتقويم.</div>
+<div class="stamp rv" style="margin-top:20px">التقنية تنتج · الأستاذ يتحقق · الطالب يتعلم ويفكر</div>
+<p class="hint">← بعد ذلك: ارجع إلى PowerPoint وانتقل إلى الشريحة 16 (الاستنتاجات).</p>
+</section>
+
+</main>
+<div id="notes"></div>
+<footer>
+<button class="pri" id="bn">التالي ◀</button><button id="bp">▶ السابق</button>
+<button id="bt">⏱ بدء المؤقت</button><button id="bm">🛟 وضع الطوارئ (بلا انترنت)</button><button id="bo">📝 ملاحظات المحاضر</button>
+<span class="sp"></span><span class="bud" id="bd"></span>
+<span class="hint">مسافة / ← / PageDown: تالٍ · → / PageUp: سابق · T مؤقت · E طوارئ · N ملاحظات</span>
+</footer>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.step')),i=0,emer=false,run=false,sec=0,TOT=300;
+var dots=document.getElementById('dots'),tm=document.getElementById('tm'),nt=document.getElementById('notes'),bd=document.getElementById('bd');
+S.forEach(function(){dots.appendChild(document.createElement('i'))});
+function mm(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function cum(k){var t=0;for(var j=0;j<=k;j++)t+=+S[j].dataset.b;return t}
+function typeEl(el){var t=el.dataset.type;clearInterval(el._id);
+ if(emer||el.dataset.done){el.textContent=t;el.classList.remove('caret');el.dataset.done=1;return}
+ el.textContent='';el.classList.add('caret');var k=0;
+ el._id=setInterval(function(){el.textContent=t.slice(0,k+=3);if(k>=t.length){clearInterval(el._id);el.textContent=t;el.classList.remove('caret');el.dataset.done=1}},16)}
+function hit(s){var h=s.querySelector('[data-hit].on');if(!h)return;s.querySelector('#ob').classList.add('hit');s.querySelector('#oa').classList.add('miss');s.querySelector('#oc').classList.add('miss')}
+function revealAll(s){[].forEach.call(s.querySelectorAll('.rv'),function(r){r.classList.add('on')});hit(s)}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+ [].forEach.call(dots.children,function(d,k){d.className=k===i?'on':(k<i?'done':'')});
+ var s=S[i];[].forEach.call(s.querySelectorAll('[data-type]'),typeEl);
+ if(emer)revealAll(s);
+ nt.textContent='ملاحظة المحاضر: '+s.dataset.n;
+ bd.textContent='زمن هذه الخطوة المستهدف '+mm(+s.dataset.b)+' · التراكمي '+mm(cum(i));
+ document.querySelector('main').scrollTop=0}
+function next(){var s=S[i],r=s.querySelector('.rv:not(.on)');
+ if(r){r.classList.add('on');hit(s)}else go(i+1)}
+function prev(){go(i-1)}
+function tick(){tm.textContent=mm(sec)+' / '+mm(TOT);
+ tm.className='timer'+(sec>TOT?' over':(sec>cum(i)+15?' warn':''))}
+setInterval(function(){if(run){sec++;tick()}},1000);
+document.getElementById('bn').onclick=next;document.getElementById('bp').onclick=prev;
+var bt=document.getElementById('bt'),bm=document.getElementById('bm'),bo=document.getElementById('bo');
+function tog(){run=!run;bt.textContent=run?'⏸ إيقاف المؤقت':'⏱ متابعة المؤقت';bt.classList.toggle('on',run)}
+function em(){emer=!emer;bm.classList.toggle('on',emer);if(emer){[].forEach.call(S[i].querySelectorAll('[data-type]'),typeEl);revealAll(S[i])}}
+function nn(){nt.classList.toggle('on');bo.classList.toggle('on')}
+bt.onclick=tog;bm.onclick=em;bo.onclick=nn;
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k===' '||k==='ArrowLeft'||k==='ArrowDown'||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+ else if(k==='ArrowRight'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
+ else if(k==='t'||k==='T')tog();else if(k==='e'||k==='E')em();else if(k==='n'||k==='N')nn()});
+go(0);tick();
+})();
+</script>
+</body>
+</html>
